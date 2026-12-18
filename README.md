@@ -12,7 +12,11 @@
 - **01 픽셀화**: 가로 7칸 × 세로 11칸(2:3 자동 계산), 칸마다 평균 색, Nearest Neighbor 확대
   - 개인화: 세 가지 색을 골라 각 칸을 가장 가까운 색으로 치환 (CIELAB, 장면 명암 범위를 팔레트 명암 범위에 맞춤)
 - **02 블러화**: Gaussian 근사 1~5단계, 강도는 출력 너비 대비 비율이라 기기 해상도가 달라도 같은 느낌
-- **03**: 빈 슬롯. `js/filters/` 에 같은 모양의 모듈을 만들고 `js/filters/index.js` 에 등록하면 추가됨
+- **03 픽셀 블러(SOFT)**: 7×11 칸 색을 블러로 표현하는 세 스타일
+  - 타일: 네모 칸 안에 그 자리의 장면이 흐릿하게, 칸 사이는 여백
+  - 점: 칸 색으로 흐릿한 동그라미 (밝을수록 크게), 칸 사이 작은 점
+  - 경계: 칸 중심은 밝게 풀고 칸과 칸이 만나는 경계에 섞인 색이 드러남
+- 새 필터는 `js/filters/` 에 같은 모양의 모듈을 만들고 `js/filters/index.js` 에 등록하면 추가됨
 - 결과물 PNG / JPG 저장 (원본 해상도 기준, 최대 세로 3600px)
 - 홈 화면에 추가 가능 (PWA, 앱 이름 ORG)
 
@@ -26,7 +30,8 @@
 index.html          화면 6개 (메인 / 바라보기[카메라·업로드·필터·개인화] / 결과)
 style.css
 js/app.js           화면 전환, 카메라, 업로드, 렌더 루프, 저장
-js/filters/         필터 모듈 (pixel.js, blur.js, index.js 등록)
+js/filters/         필터 모듈 (pixel.js, blur.js, softpixel.js, index.js 등록)
+js/grid.js          칸 평균 색, 실시간 깜빡임 완화
 js/color.js         sRGB ↔ CIELAB
 js/sample.js        고품질 축소 샘플링
 sw.js               오프라인용 서비스 워커 (앱 파일만 캐시)

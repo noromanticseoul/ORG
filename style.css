@@ -129,11 +129,11 @@ h1 { font-size: clamp(28px, 8vw, 40px); line-height: 1.25; margin: 0 0 14px; fon
 .shutter:active span { transform: scale(.92); }
 
 /* ---------- 06 결과 ---------- */
-.postcard-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 0 16px; }
+.postcard-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 0 16px; container-type: size; }
 .postcard {
   margin: 0; background: #fbf9f5; padding: 12px 12px 14px; border-radius: 4px;
   box-shadow: 0 18px 50px rgba(38,37,31,.18);
-  height: 100%; max-width: 100%; aspect-ratio: 2 / 3.22;
+  width: min(100cqw, (100cqh - 64px) * 2 / 3 + 24px);
   display: flex; flex-direction: column;
 }
 .postcard img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: var(--paper-2); }

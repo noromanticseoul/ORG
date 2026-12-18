@@ -10,8 +10,9 @@
 //   panel(root, params, update)   개인화 UI
 import pixel from './pixel.js';
 import blur from './blur.js';
+import soft from './softpixel.js';
 
-export const FILTERS = [pixel, blur];
+export const FILTERS = [pixel, blur, soft];
 
 /** 화면에 보일 슬롯 수. 아직 정의되지 않은 효과는 빈 슬롯으로 표시한다. */
 export const SLOT_COUNT = 3;

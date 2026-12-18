@@ -1,10 +1,10 @@
 // 오프라인 지원용 서비스 워커.
 // 같은 출처의 앱 파일만 캐시하고, 사용자가 고른 사진·영상이나 결과물은 절대 캐시하지 않는다.
-const CACHE = 'org-v1';
+const CACHE = 'org-v2';
 const ASSETS = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/app.js', 'js/ui.js', 'js/color.js', 'js/sample.js',
-  'js/filters/index.js', 'js/filters/pixel.js', 'js/filters/blur.js',
+  'js/filters/index.js', 'js/filters/pixel.js', 'js/filters/blur.js', 'js/filters/softpixel.js', 'js/grid.js',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
 ];
 

@@ -1,5 +1,6 @@
 import { sampleSource } from '../sample.js';
-import { srgbToLinear, linearToSrgb, linearRgbToLab, hexToLab, hexToRgb, deltaE2 } from '../color.js';
+import { blockAverages, smoothLive } from '../grid.js';
+import { linearToSrgb, linearRgbToLab, hexToLab, hexToRgb, deltaE2 } from '../color.js';
 import { el, segmented } from '../ui.js';
 
 const SUB = 8; // 칸 하나를 8×8 샘플로 평균낸다
@@ -12,29 +13,6 @@ export const DEFAULT_PALETTE = ['#B8A58C', '#697A68', '#C7B7A5'];
 /** 세로 칸 수: 2:3 비율에 맞춰 자동 계산 (7 → 10.5 → 11) */
 export function rowsFor(cols) {
   return Math.round(cols * 3 / 2);
-}
-
-/** 각 칸의 평균 색(선형광)을 구한다 */
-function blockAverages(img, cols, rows) {
-  const out = new Float32Array(cols * rows * 3);
-  const d = img.data, w = img.width;
-  const n = SUB * SUB;
-  for (let by = 0; by < rows; by++) {
-    for (let bx = 0; bx < cols; bx++) {
-      let r = 0, g = 0, b = 0;
-      for (let y = by * SUB; y < (by + 1) * SUB; y++) {
-        let p = (y * w + bx * SUB) * 4;
-        for (let x = 0; x < SUB; x++, p += 4) {
-          r += srgbToLinear(d[p]);
-          g += srgbToLinear(d[p + 1]);
-          b += srgbToLinear(d[p + 2]);
-        }
-      }
-      const o = (by * cols + bx) * 3;
-      out[o] = r / n; out[o + 1] = g / n; out[o + 2] = b / n;
-    }
-  }
-  return out;
 }
 
 /**
@@ -108,18 +86,8 @@ export default {
   render(ctx, W, H, drawSource, p, state) {
     const cols = p.cols, rows = rowsFor(cols);
     const img = sampleSource(drawSource, cols * SUB, rows * SUB, state.srcWidth);
-    let lin = blockAverages(img, cols, rows);
-
     // 실시간 카메라에서는 칸 색이 깜빡이지 않도록 이전 프레임과 부드럽게 섞는다.
-    if (state.live) {
-      const prev = state.pixelPrev;
-      if (prev && prev.length === lin.length) {
-        for (let i = 0; i < lin.length; i++) prev[i] += (lin[i] - prev[i]) * 0.35;
-        lin = prev;
-      } else {
-        state.pixelPrev = lin;
-      }
-    }
+    const lin = smoothLive(state, 'pixelPrev', blockAverages(img, cols, rows, SUB));
 
     let rgb;
     if (p.mode === 'custom') {

@@ -16,12 +16,12 @@ const BOX_R = 3;                                    // 상자 블러 반경
 const BOX_SIGMA = Math.sqrt(BOX_R * (BOX_R + 1));   // 상자 블러 3회 ≈ Gaussian 의 σ
 
 /** 분리형 상자 블러를 3번 반복해 Gaussian 을 근사한다 (가장자리는 늘려 채움). */
-function gaussianApprox(img) {
+export function gaussianApprox(img, r = BOX_R) {
   const { width: w, height: h, data } = img;
   let a = new Float32Array(w * h * 4);
   let b = new Float32Array(w * h * 4);
   for (let i = 0; i < data.length; i++) a[i] = data[i];
-  const norm = 1 / (2 * BOX_R + 1);
+  const norm = 1 / (2 * r + 1);
 
   const pass = (src, dst, horizontal) => {
     const len = horizontal ? w : h, lines = horizontal ? h : w;
@@ -30,14 +30,14 @@ function gaussianApprox(img) {
       const base = horizontal ? line * w * 4 : line * 4;
       for (let c = 0; c < 3; c++) {
         let acc = 0;
-        for (let k = -BOX_R; k <= BOX_R; k++) {
+        for (let k = -r; k <= r; k++) {
           const idx = Math.min(len - 1, Math.max(0, k));
           acc += src[base + idx * step + c];
         }
         for (let i = 0; i < len; i++) {
           dst[base + i * step + c] = acc * norm;
-          const out = Math.max(0, i - BOX_R);
-          const inn = Math.min(len - 1, i + BOX_R + 1);
+          const out = Math.max(0, i - r);
+          const inn = Math.min(len - 1, i + r + 1);
           acc += src[base + inn * step + c] - src[base + out * step + c];
         }
       }

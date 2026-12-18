@@ -1,0 +1,17 @@
+{
+  "name": "ORG",
+  "short_name": "ORG",
+  "description": "자극 없는 자극 — 일상의 장면을 다른 감각으로 바라보기",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1EDE6",
+  "theme_color": "#F1EDE6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

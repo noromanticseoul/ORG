@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 모든 리소스는 같은 출처에서만 로드한다. 외부 서버로 이미지가 전송되지 않도록 connect-src 도 self 로 제한한다. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f1ede6">
+  <meta name="description" content="ORG — 자극 없는 자극. 일상의 장면을 다른 감각으로 바라보기.">
+  <title>ORG</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ORG">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 01 메인 -->
+  <section id="view-home" class="view is-active" aria-label="메인">
+    <header class="home-top">
+      <span class="logo">ORG</span>
+      <span class="logo-sub">자극 없는 자극.</span>
+    </header>
+
+    <div class="home-hero">
+      <div class="hero-art" aria-hidden="true"><canvas id="hero-canvas" width="7" height="11"></canvas></div>
+      <p class="eyebrow">VISUAL EXPERIENCE</p>
+      <h1>오늘의 장면을<br>다르게 바라보기.</h1>
+      <p class="lead">평범한 하루의 한 장면을 선택하고,<br>새로운 방식으로 바라보세요.</p>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-camera" class="btn btn-primary" type="button">카메라 시작</button>
+      <button id="btn-pick" class="btn btn-ghost" type="button">사진 또는 영상 선택</button>
+      <p class="foot">STIMULUS WITHOUT STIMULATION</p>
+    </div>
+  </section>
+
+  <!-- 02~05 바라보기 (카메라 / 업로드 + 필터 선택 + 개인화) -->
+  <section id="view-studio" class="view" aria-label="장면 바라보기">
+    <header class="bar">
+      <button id="btn-back" class="icon-btn" type="button" aria-label="메인으로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span id="studio-source" class="bar-title">CAMERA</span>
+      <span id="studio-live" class="live" hidden>LIVE</span>
+      <span class="spacer"></span>
+      <button id="btn-flip" class="icon-btn" type="button" aria-label="카메라 전환" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11l-3-3M20 15H9l3 3"/></svg>
+      </button>
+    </header>
+
+    <div class="stage">
+      <div class="frame" id="frame">
+        <canvas id="preview" aria-label="필터가 적용된 장면"></canvas>
+        <div id="notice" class="notice" hidden>
+          <p id="notice-text"></p>
+          <button id="notice-pick" class="btn btn-ghost small" type="button">사진 또는 영상 선택</button>
+        </div>
+        <span class="frame-tag">POSTCARD 2:3</span>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="필터"></div>
+      <div class="panel" id="panel"></div>
+      <div class="dock-actions">
+        <button id="btn-gallery" class="icon-btn" type="button" aria-label="사진 또는 영상 선택">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 16l5-5 4 4 2-2 5 5"/></svg>
+        </button>
+        <button id="btn-shutter" class="shutter" type="button" aria-label="이 장면 기록하기"><span></span></button>
+        <span class="icon-btn-placeholder"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 결과물 -->
+  <section id="view-result" class="view" aria-label="결과물">
+    <header class="bar">
+      <button id="btn-edit" class="icon-btn" type="button" aria-label="다시 조정하기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="bar-title">YOUR POSTCARD</span>
+    </header>
+    <div class="postcard-wrap">
+      <figure class="postcard">
+        <img id="result-img" alt="필터가 적용된 결과물">
+        <figcaption>
+          <span class="caption">A scene from today.</span>
+          <span id="result-meta" class="meta">PIXEL · DEFAULT</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="result-actions">
+      <div class="format" role="radiogroup" aria-label="저장 형식">
+        <label><input type="radio" name="fmt" value="png" checked> PNG</label>
+        <label><input type="radio" name="fmt" value="jpg"> JPG</label>
+      </div>
+      <button id="btn-save" class="btn btn-primary" type="button">이미지 저장</button>
+      <button id="btn-again" class="btn btn-ghost" type="button">다른 장면 바라보기</button>
+    </div>
+  </section>
+
+  <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" hidden>
+  <video id="video" playsinline muted hidden></video>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
